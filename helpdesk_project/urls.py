@@ -7,3 +7,5 @@ urlpatterns = [
     path("accounts/register/", include("tickets.registration_urls")),
     path("", include("tickets.urls")),
 ]
+
+handler403 = "tickets.views.permission_denied"

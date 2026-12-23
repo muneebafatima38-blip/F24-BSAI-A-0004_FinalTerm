@@ -39,13 +39,13 @@ python manage.py runserver
 
 ## 3. Admin setup required by Task 1
 
-1. Open `http://127.0.0.1:8000/admin/` and sign in with the superuser created above.
-2. Under **Categories**, add `Network` and `Hardware` (or Software).
+1. Run `python manage.py migrate`. The included data migration creates the starter categories `Network` and `Hardware`, so the category dropdown is populated on a fresh database.
+2. Open `http://127.0.0.1:8000/admin/` and sign in with the superuser created above. Under **Categories**, verify the two categories are present; you can add more categories here.
 3. Under **Users**, add two normal users with usernames `staff1` and `student1`; set passwords and leave staff/superuser permissions off.
 4. Under **Tickets**, add three tickets. Select a category, priority and reporter for each.
 5. The ticket changelist displays title, priority, category, reporter and created date.
 
-The database is intentionally not included in the ZIP because `db.sqlite3` is ignored as required by Task 4. Create the records through Django admin after migration.
+The database is intentionally not included in the ZIP because `db.sqlite3` is ignored as required by Task 4. The starter categories are created by migration; create the two normal users and three tickets through Django admin after migration.
 
 ## 4. Project workflow
 
@@ -53,7 +53,8 @@ The database is intentionally not included in the ZIP because `db.sqlite3` is ig
 2. **Reading tickets (Task 2):** the project URL configuration includes `tickets.urls`. `/` invokes `TicketListView` (generic `ListView`) and orders tickets newest first. Each title links to `/tickets/<pk>/`, handled by `TicketDetailView` (generic `DetailView`). Both pages extend the project-level `templates/base.html` Bootstrap layout.
 3. **Creating and editing (Task 3):** the navbar's New Ticket link opens `/tickets/new/`. `TicketForm` validates the title (minimum five characters). `TicketCreateView.form_valid()` assigns the logged-in user as reporter; the form does not allow users to choose another reporter. The edit URL is `/tickets/<pk>/edit/`; `TicketUpdateView` checks ownership and raises HTTP 403 for a different logged-in user.
 4. **Authentication:** built-in Django login/logout routes are included under `/accounts/`. Login is `/accounts/login/`; logout is a CSRF-protected POST from the navbar. Registration is `/accounts/register/`. Login is required for every ticket page, and successful login redirects to `/`.
-5. **Version control (Task 4):** the `.git` directory contains four commits, one for each task. `.gitignore` excludes `.venv/`, Python cache files and `db.sqlite3`.
+5. **Interface:** the Bootstrap 5 layout is responsive and includes styled ticket cards, priority labels, forms, login and registration pages. The category dropdown is populated by the starter-category data migration.
+6. **Version control (Task 4):** the `.git` directory contains four commits, one for each task. `.gitignore` excludes `.venv/`, Python cache files and `db.sqlite3`.
 
 ## 5. Useful URLs
 

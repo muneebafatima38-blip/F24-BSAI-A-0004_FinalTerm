@@ -14,10 +14,16 @@ class TicketListView(LoginRequiredMixin, ListView):
     context_object_name = "tickets"
     ordering = ["-created_at"]
 
+    def get_queryset(self):
+        return Ticket.objects.select_related("category", "reporter").order_by("-created_at")
+
 class TicketDetailView(LoginRequiredMixin, DetailView):
     model = Ticket
     template_name = "tickets/ticket_detail.html"
     context_object_name = "ticket"
+
+    def get_queryset(self):
+        return Ticket.objects.select_related("category", "reporter")
 
 class TicketCreateView(LoginRequiredMixin, CreateView):
     model = Ticket
@@ -50,3 +56,8 @@ class RegisterView(FormView):
         user = form.save()
         login(self.request, user)
         return super().form_valid(form)
+
+
+def permission_denied(request, exception):
+    from django.shortcuts import render
+    return render(request, "tickets/403.html", status=403)

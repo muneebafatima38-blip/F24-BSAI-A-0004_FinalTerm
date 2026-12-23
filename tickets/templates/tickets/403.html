@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block title %}Access denied | CampusFix{% endblock %}
+{% block content %}
+<div class="card surface text-center mx-auto" style="max-width:620px"><div class="card-body p-5"><div class="display-5 mb-3">403</div><h1 class="h3 fw-bold">Access denied</h1><p class="muted">You can only edit tickets that you reported.</p><a class="btn btn-primary" href="{% url 'ticket_list' %}">Back to tickets</a></div></div>
+{% endblock %}
