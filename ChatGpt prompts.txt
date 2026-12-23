@@ -1,0 +1,8 @@
+Prompt 1:
+this is my Final term lab assessment tasks.. Now you have to give me zip folder of this solution.. you need to fulfil all the requirements as mention in all tasks. and don't add too much comments. and tell me how the whole project works. tell me workflow.. which happen in all the tasks... and how to run the project.. give me all guides
+prompt 2:
+firstly improve the frontend and in category section none of them are shown in drop down and check whether all the required tasks are implemented ?? and also check if admin panel is needed to add or not??
+Prompt 3:
+You have not added the Admin Panel. Also, how will multiple users be created? There is no option available anywhere to create them. Please explain how multiple users can be created and also tell me exactly which folder or file I need to modify. I will make the changes myself.
+Prompt 4:
+The Staff and Student options are not appearing on the frontend as required by my instructor. Please make sure that both Staff and Student options are visible on the frontend.
