@@ -1,0 +1,9 @@
+# Run these statements in: python manage.py shell
+
+# 1. All tickets with High priority
+from tickets.models import Ticket, Category
+high_priority_tickets = Ticket.objects.filter(priority="High")
+
+# 2. Number of tickets in one category (example: Network)
+network_category = Category.objects.get(name="Network")
+network_ticket_count = Ticket.objects.filter(category=network_category).count()
