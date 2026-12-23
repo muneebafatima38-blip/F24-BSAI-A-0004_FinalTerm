@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Tickets | CampusFix{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h3 mb-0">All Tickets</h1>
+    <a class="btn btn-primary" href="{% url 'ticket_create' %}">+ New Ticket</a>
+</div>
+{% for ticket in tickets %}
+<div class="card mb-3 shadow-sm"><div class="card-body">
+    <h2 class="h5"><a href="{{ ticket.get_absolute_url }}" class="text-decoration-none">{{ ticket.title }}</a></h2>
+    <div class="text-muted small">Priority: {{ ticket.get_priority_display }} · Category: {{ ticket.category.name }} · Reporter: {{ ticket.reporter.username }} · Created: {{ ticket.created_at|date:"d M Y" }}</div>
+</div></div>
+{% empty %}<p class="alert alert-secondary">No tickets yet.</p>{% endfor %}
+{% endblock %}
